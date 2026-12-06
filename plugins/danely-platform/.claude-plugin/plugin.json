@@ -1,7 +1,7 @@
 {
   "name": "danely-platform",
-  "version": "0.3.2",
-  "description": "Shared Danely MCP agent conventions plus the live APIM tenant bundle connectors: core (always connect) plus content, decision, policy, risk, service-management, workflow, user-admin.",
+  "version": "0.4.0",
+  "description": "Shared Danely MCP agent conventions plus the tenant bundle connectors on the non-production APIM gateway: core (always connect) plus content, decision, files, policy, risk, service-management, workflow, user-admin.",
   "author": {
     "name": "Cyconx",
     "email": "hello@cyconx.com"

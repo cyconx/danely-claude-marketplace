@@ -12,6 +12,10 @@
       "type": "http",
       "url": "https://dnly-apim-002.azure-api.net/mcp/decision"
     },
+    "danely-files": {
+      "type": "http",
+      "url": "https://dnly-apim-002.azure-api.net/mcp/files"
+    },
     "danely-policy": {
       "type": "http",
       "url": "https://dnly-apim-002.azure-api.net/mcp/policy"
