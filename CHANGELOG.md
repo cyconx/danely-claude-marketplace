@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `main` is now the repository's default branch, so installs and marketplace
+  updates take promoted releases only, not every merge to `develop`. No plugin
+  change, so no version bump.
+
 ## 0.5.0
 
 - **The connectors move from dev to demo**, the Brightstone world, whose web app is
