@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0
+
+- **The connectors move from dev to demo**, the Brightstone world, whose web app is
+  `demo.brightstone.world`. The nine URLs are now
+  `https://dnly-apim-002.azure-api.net/demo/mcp/<bundle>`. Demo has its own sign-in and
+  its own accounts, so after updating, sign in to each connector again, with an
+  account that exists in demo. The MCP address is on the gateway, not
+  `demo.brightstone.world`, because that host is the web app behind Front Door, which
+  cannot carry MCP's streaming.
+- New skill, `connection-troubleshooting`: what each sign-in and connection symptom
+  means and what to do, starting from `start_here`'s identity answer.
+- README: use one route per app (claude.ai connectors and the plugin together show
+  every tool twice); an agent cannot upload to `danely-files`; the roadmap drops
+  client-side hooks in favour of other AI apps and skills served by Danely itself.
+
 ## 0.4.0
 
 - Add the `danely-files` connector (`/mcp/files` — uploaded files, scanned then
