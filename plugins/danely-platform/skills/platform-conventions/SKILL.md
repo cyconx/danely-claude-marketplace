@@ -12,11 +12,11 @@ description: >
 You are working against **Danely** via its MCP bundles on the Azure APIM gateway:
 `danely-core` plus the domain bundles `danely-content`, `danely-decision`,
 `danely-files`, `danely-policy`, `danely-risk`, `danely-service-management`,
-`danely-workflow` and `danely-user-admin` → `https://dnly-apim-002.azure-api.net/mcp/…`.
+`danely-workflow` and `danely-user-admin` → `https://dnly-apim-002.azure-api.net/demo/mcp/…`.
 
 These are the **tenant** bundles. The operator perimeter (its own `core`, plus
 `subscription`, `tenant-lifecycle`, `billing-ops`, `support`) is a different route family
-— `/mcp/operator/{slug}`, workforce Entra rather than CIAM — and is
+— `/demo/mcp/operator/{slug}`, workforce Entra rather than CIAM — and is
 deliberately **not** shipped here. Do not reach for a tenant route with an
 operator slug: the perimeter filter hides the domain tools and you will read
 an empty list as a broken connector.
@@ -33,13 +33,15 @@ duplicate tool definition per extra connection: 96 of 112 at seven bundles.
 > as a hang rather than a missing tool. If a command never resolves, check you are
 > connected to `core` before diagnosing anything else.
 
-That hostname is the **shared non-production APIM gateway**, and its MCP routes reach
-Danely's **dev** environment. It is not production (production gets its own gateway
-later), not Aspire, and not a per-environment switch. Danely is the system of record — prefer MCP tools over guessing from
-memory.
+Those routes reach Danely's **demo** environment — the Brightstone world, whose web
+app is `https://demo.brightstone.world`. The gateway is the shared non-production one;
+`/demo/` selects demo, and dev keeps the root. It is not production, not Aspire, and
+not dev: demo has its own accounts and records. Danely is the system of record —
+prefer MCP tools over guessing from memory.
 
 Auth is OAuth/CIAM at the connector — if tools 401, reconnect `/mcp` after a
-fresh login; do not invent static bearer headers.
+fresh login; do not invent static bearer headers. For anything that looks like a
+connection or sign-in fault, use the `connection-troubleshooting` skill.
 
 ## Identity (every aggregate)
 
