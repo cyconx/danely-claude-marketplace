@@ -26,7 +26,9 @@ After the feature PR merges to `develop`, promote a release:
 gh pr create --base main --head develop --title "release: …" --body "…"
 ```
 
-Claude Code `/plugin marketplace add` tracks this repo; prefer releasing from `main` so staff auto-update to tagged/promoted versions only.
+**`main` is the repository's default branch** (since 2026-12-07), so `/plugin marketplace add cyconx/danely-claude-marketplace` and every marketplace update install from `main`: staff get promoted releases only, never work in progress on `develop`. Until then the default was `develop`, so installs took every merge.
+
+Because `main` is the default, `gh pr create` without `--base` targets `main`, and the GitFlow gate refuses a feature branch there. Always pass `--base develop` for feature work, as above.
 
 ## Automation in this repo
 
