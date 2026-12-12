@@ -9,8 +9,9 @@ description: >
 
 # Connecting to Danely, and what to do when it fails
 
-The plugin's connectors reach Danely's **demo** environment at
-`https://dnly-apim-002.azure-api.net/demo/mcp/<bundle>`. The web app for the same
+The plugin's one connector, `danely`, reaches Danely's **demo** environment at
+`https://dnly-apim-002.azure-api.net/demo/mcp` - every tenant bundle on one address, behind
+one sign-in. The web app for the same
 environment is `https://demo.brightstone.world`. That host serves the web app only:
 it never answers MCP, so never point a connector at it.
 
@@ -20,7 +21,7 @@ take over.
 
 ## First, ask Danely who you are
 
-Call `start_here` (a `danely-core` tool). Its identity section says whether your
+Call `start_here`. Its identity section says whether your
 token resolves to a Danely account:
 
 - **Resolved, with an account and tenant** — the connection is fine. Read the failing
@@ -32,20 +33,22 @@ token resolves to a Danely account:
 - **"The account probe did not complete"** — unknown, not missing. Retry in a few
   seconds; just after a deploy the account lookup can fail briefly.
 
-If `start_here` is not available at all, `danely-core` is not connected.
+If `start_here` is not available at all, the `danely` connector is not connected - or
+only an old per-bundle server from 0.5 or earlier is (remove those; see below).
 
 ## Symptoms
 
 | What you see | What it means | What to do |
 |---|---|---|
-| A server shows as needing authentication in `/mcp` | Each connector signs in on its own | Authenticate it in `/mcp`. After the first, the rest need no password |
+| `danely` shows as needing authentication in `/mcp` | Not signed in yet, or the session expired | Authenticate it in `/mcp`. One sign-in covers every bundle |
 | `401` `{"statusCode":401,"message":"Unauthorized"}` | The gateway refused the token: it expired, or it belongs to a workforce (staff) account, which these routes do not accept | Re-authenticate in `/mcp` with the customer account. Never add an `Authorization` header by hand |
 | `SDK auth failed: HTTP 404 … Unexpected EOF` | An auth refusal before sign-in discovery, reported as a 404 | Treat it as a 401 |
 | Tools list, but every tool that reads or writes says `Danely.Api returned 403 Forbidden` | The account gate: the token is valid but does not resolve to a usable account | Call `start_here` and follow its answer above |
 | One call is refused as not permitted | The account lacks the role or grant | `inspect_actions` shows what is allowed now; an admin can grant the rest |
-| A `pending` command never finishes | `danely-core` is not connected, so it cannot be polled | Connect `danely-core` (`get_command_status` lives there) |
-| A tool you expect is missing | Its bundle is not connected in this session | Read `danely://bundles` to find its bundle, then connect or reconnect that server |
-| Every tool appears twice | Danely connectors were added on claude.ai **and** this plugin is installed | Keep one route: remove the claude.ai connectors or uninstall the plugin |
+| A `pending` command never finishes | It is still running, or the connection dropped | Poll `get_command_status` with its `messageStatusId`; stop after a timeout and report it |
+| A tool you expect is missing | The list is trimmed to what you may do, or the tool is on the operator routes, which this plugin does not ship | `inspect_actions` on the record says what you may do now; an admin can grant the rest |
+| Every tool appears twice | Danely is connected twice: claude.ai connectors **and** this plugin, or the 0.5 `danely-*` servers beside `danely` | Keep one: remove the claude.ai connectors or uninstall the plugin, and remove any `danely-*` server |
+| `404` from `https://dnly-apim-002.azure-api.net/demo/mcp` itself | The gateway is not routing the one address | Report it - an operator's problem. Do not switch to the bundle routes to get past it |
 | `search` or `query_graph` returns nothing | Read the hint: it says whether the store is populated and nothing matched, empty for your tenant, or unavailable (503) | Populated: find a better term with `find_text`. Empty or unavailable: an operator's problem — report it |
 
 ## What not to do

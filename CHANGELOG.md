@@ -1,7 +1,21 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
+- **One connector, one sign-in.** The nine per-bundle servers (`danely-core` plus one
+  per domain bundle) become one, `danely`, at demo's one tenant address:
+  `https://dnly-apim-002.azure-api.net/demo/mcp`. It carries every tool a person may
+  use, core included, behind one sign-in, so every tool acts as the same person
+  (ADR-197 Amendment 4, Cyconx #4693). After updating, sign in to `danely` once, and
+  remove any Danely connectors you added on claude.ai.
+- `platform-conventions`: the connection model is one address; the "connect core as
+  well" warnings go. New: a retry of a Latest-targeted command can be refused as a
+  different request body (Cyconx #4022, open); an identical create replays to its
+  original receipt.
+- `connection-troubleshooting`: symptoms rewritten for one connector, including tools
+  shown twice by a leftover 0.5 server and a 404 from the address itself.
+- README: one install, one sign-in, one custom-connector URL; the bundle table says
+  what the one connection covers.
 - `main` is now the repository's default branch, so installs and marketplace
   updates take promoted releases only, not every merge to `develop`. No plugin
   change, so no version bump.

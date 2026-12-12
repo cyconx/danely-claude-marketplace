@@ -1,7 +1,7 @@
 {
   "name": "danely-platform",
-  "version": "0.5.0",
-  "description": "Shared Danely MCP agent conventions, sign-in troubleshooting, and the tenant bundle connectors of Danely's demo environment (the Brightstone world): core (always connect) plus content, decision, files, policy, risk, service-management, workflow, user-admin.",
+  "version": "0.6.0",
+  "description": "Shared Danely MCP agent conventions, sign-in troubleshooting, and one connector to Danely's demo environment (the Brightstone world): one address and one sign-in for every tenant bundle.",
   "author": {
     "name": "Cyconx",
     "email": "hello@cyconx.com"
