@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1
+
+- **In claude.ai, the plugin's connection is listed as a custom connector** named
+  `danely`. README and `connection-troubleshooting` now say so: that entry is the
+  plugin's own, not a duplicate. Removing it disconnects the plugin, which then asks
+  you to **Finish setup**; doing so and signing in once restores it (found
+  2026-12-12, Cyconx #4944). No change to the address.
+
 ## 0.6.0
 
 - **One connector, one sign-in.** The nine per-bundle servers (`danely-core` plus one
