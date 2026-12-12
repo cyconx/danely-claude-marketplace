@@ -4,36 +4,31 @@ description: >
   Danely platform conventions shared by every danely-* MCP bundle. Use before
   any create/transition/version write — identity model, Latest vs Fixed,
   inspect_actions pre-flight, async command status, idempotency keys, and the
-  core-plus-domain bundle connection model.
+  one-address connection model.
 ---
 
 # Danely platform conventions
 
-You are working against **Danely** via its MCP bundles on the Azure APIM gateway:
-`danely-core` plus the domain bundles `danely-content`, `danely-decision`,
-`danely-files`, `danely-policy`, `danely-risk`, `danely-service-management`,
-`danely-workflow` and `danely-user-admin` → `https://dnly-apim-002.azure-api.net/demo/mcp/…`.
+You are working against **Danely** through **one MCP connection**, `danely`, at
+`https://dnly-apim-002.azure-api.net/demo/mcp` on the Azure APIM gateway. It carries every
+tool you may use behind one sign-in: the core tools (orientation, search, reading records,
+lineage, and the whole async command protocol) and the tools of every tenant bundle -
+content, decision, files, policy, risk, service-management, workflow and user-admin -
+trimmed to what you may do (ADR-197 Amendment 4).
 
-These are the **tenant** bundles. The operator perimeter (its own `core`, plus
+**One connection, one person.** Versions 0.5 and earlier connected nine servers,
+`danely-core` plus one per domain bundle, and each signed in on its own - one session
+once held two different people. If any of those `danely-*` servers or claude.ai
+connectors are still configured, remove them: their tools would appear twice, each
+under its own sign-in.
+
+This is the **tenant** address. The operator perimeter (its own `core`, plus
 `subscription`, `tenant-lifecycle`, `billing-ops`, `support`) is a different route family
-— `/demo/mcp/operator/{slug}`, workforce Entra rather than CIAM — and is
-deliberately **not** shipped here. Do not reach for a tenant route with an
-operator slug: the perimeter filter hides the domain tools and you will read
-an empty list as a broken connector.
+- `/demo/mcp/operator/{slug}`, workforce Entra rather than CIAM - and is deliberately
+**not** shipped here. The bundle routes (`/demo/mcp/{bundle}`) also still exist, for a
+developer who wants one domain; you do not need them.
 
-**Connect to `danely-core` as well as the domain bundle(s) you need.** The
-cross-cutting tools — orientation, search, lineage, and the whole async command
-protocol — live on `core` alone and are **not** repeated on domain bundles
-(ADR-197 Amendment 3). They used to be unioned onto every bundle, which cost one
-duplicate tool definition per extra connection: 96 of 112 at seven bundles.
-
-> **A domain-bundle-only connection looks fine until it doesn't.** You can create
-> and read perfectly well without `core`. What you cannot do is *finish* an async
-> command — `get_command_status` is a core tool — so a `pending` result presents
-> as a hang rather than a missing tool. If a command never resolves, check you are
-> connected to `core` before diagnosing anything else.
-
-Those routes reach Danely's **demo** environment — the Brightstone world, whose web
+That address reaches Danely's **demo** environment — the Brightstone world, whose web
 app is `https://demo.brightstone.world`. The gateway is the shared non-production one;
 `/demo/` selects demo, and dev keeps the root. It is not production, not Aspire, and
 not dev: demo has its own accounts and records. Danely is the system of record —
@@ -68,8 +63,7 @@ Do not use `LatestPublished` as a **write** target; it is a reference/read mode 
 
 Before any `transition` or versioning write:
 
-1. Call `inspect_actions` on the current version. **`inspect_actions` is a `core`
-   tool** — it is not on the domain bundle that owns the aggregate.
+1. Call `inspect_actions` on the current version.
 2. Fire the trigger **only if** it appears in the returned action descriptors / permitted set.
 3. Prefer copying `suggestedInput` when present — but **fill in placeholders**
    (e.g. nested Account `branchId` for `mode: Latest`); suggestedInput is a skeleton,
@@ -86,7 +80,7 @@ presence in `actionDescriptors` as a guarantee of success.
 Command results are not always terminal:
 
 - statuses include `completed` | `pending` | `failed` | `error` | `declined`
-- on `pending`, poll `get_command_status` with the returned `messageStatusId` until a terminal state (or a timeout). **`get_command_status` is a `core` tool** — without a `core` connection you cannot poll at all, and the command will look hung
+- on `pending`, poll `get_command_status` with the returned `messageStatusId` until a terminal state (or a timeout)
 - on `declined` / `user_declined`, a destructive elicitation was not confirmed — the command never reached the backend; do not treat this as a domain failure
 - on an `error` whose category is `unconfirmed`, the call was cut before Danely answered, so it may or may not have landed — see Idempotency below
 - on timeout / hang, **stop polling** and escalate (optionally search known-issues first) — do not loop forever
@@ -96,13 +90,19 @@ Command results are not always terminal:
 
 - If you received a `messageStatusId`, do **not** resend — poll `get_command_status`.
 - Re-submitting the **same real-world act** after a lost response → **reuse the same `idempotencyKey`**.
-- A genuinely new act → mint a new key with **`new_idempotency_key`** (a `core` tool). Never write a GUID from memory.
+- A genuinely new act → mint a new key with **`new_idempotency_key`**. Never write a GUID from memory.
 
 The MCP host keeps one key per tool call across its own retries, so a slow command
 does not land twice. When a call is cut before Danely answers, the result is an
 `error` envelope with category **`unconfirmed`** (504) that carries the
 `idempotencyKey` it was sent under: send the **same call with that key** — if it
 landed you get its result, and if not it runs once.
+
+**A retry of a Latest-targeted command can be refused** as "a different request body":
+the server resolves the branch head into the request it compares, so if the head moved
+between the two attempts the same key no longer matches (#4022, open). An identical create
+replays to its original receipt (measured 2026-11-30). After such a refusal, read the
+record to see whether the first attempt landed before sending anything again.
 
 A failed command also returns its key, and a same-key retry replays that failure.
 So when the error says the failure was temporary, retry with a **new** key. Do not
@@ -111,7 +111,7 @@ no record was created (`find_text` / lineage).
 
 ## Discovery tax (do this once per session, not every turn)
 
-1. Prefer this skill + `about` / `start_here` over re-deriving conventions. Both are **`core`** tools; `about` still reports the connected domain bundle's aggregates.
+1. Prefer this skill + `about` / `start_here` over re-deriving conventions. `start_here` says who you are, your tenant and what is waiting for you; pass it `bundle:` for one bundle's types.
 2. Use `schema://…` resources when payload shape is unclear.
 3. For named graph/query templates (`query_graph`, etc.), use the curated menu — there is no arbitrary Cypher/graph free-for-all.
 

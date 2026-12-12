@@ -1,40 +1,8 @@
 {
   "mcpServers": {
-    "danely-core": {
+    "danely": {
       "type": "http",
-      "url": "https://dnly-apim-002.azure-api.net/demo/mcp/core"
-    },
-    "danely-content": {
-      "type": "http",
-      "url": "https://dnly-apim-002.azure-api.net/demo/mcp/content"
-    },
-    "danely-decision": {
-      "type": "http",
-      "url": "https://dnly-apim-002.azure-api.net/demo/mcp/decision"
-    },
-    "danely-files": {
-      "type": "http",
-      "url": "https://dnly-apim-002.azure-api.net/demo/mcp/files"
-    },
-    "danely-policy": {
-      "type": "http",
-      "url": "https://dnly-apim-002.azure-api.net/demo/mcp/policy"
-    },
-    "danely-risk": {
-      "type": "http",
-      "url": "https://dnly-apim-002.azure-api.net/demo/mcp/risk"
-    },
-    "danely-service-management": {
-      "type": "http",
-      "url": "https://dnly-apim-002.azure-api.net/demo/mcp/service-management"
-    },
-    "danely-workflow": {
-      "type": "http",
-      "url": "https://dnly-apim-002.azure-api.net/demo/mcp/workflow"
-    },
-    "danely-user-admin": {
-      "type": "http",
-      "url": "https://dnly-apim-002.azure-api.net/demo/mcp/user-admin"
+      "url": "https://dnly-apim-002.azure-api.net/demo/mcp"
     }
   }
 }
