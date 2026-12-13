@@ -32,7 +32,9 @@ That installs:
 
 **Demo is not dev.** It has its own sign-in registration and its own accounts. A dev account does not carry over: you need an account in demo (see *Getting a tester in*).
 
-**Use one route per app, not both.** Claude Code also loads the connectors you added on claude.ai. If you added Danely connectors there and install this plugin as well, every tool appears twice. Keep one: the plugin, or the claude.ai connectors.
+**Use one route per app, not both.** Claude Code also loads the connectors you added on claude.ai. If you added Danely connectors there by hand and install this plugin as well, every tool can appear twice. Keep one: the plugin, or a hand-added connector.
+
+**In claude.ai, the plugin's connection is listed as a custom connector.** When the plugin is added to claude.ai, its server shows under Connectors as a custom connector named `danely` (`dnly-apim-002.azure-api.net`), beside the plugin itself. That entry *is* the plugin's connection, not a second one: do not remove it. Removing it disconnects the plugin, which then asks you to **Finish setup** — do that, and sign in once, to get it back.
 
 ## What the one connection covers
 
@@ -59,7 +61,7 @@ For the aggregates each bundle holds today, read the `danely://bundles` resource
 
 ## Claude settings — a custom connector (the same one URL)
 
-If you prefer (or need) to register Danely manually — Claude **Settings → Connectors → Add custom connector** — add **one** connector, *instead of* installing the plugin, not as well:
+If you prefer (or need) to register Danely manually — Claude **Settings → Connectors → Add custom connector** — add **one** connector, *instead of* installing the plugin, not as well. (If the plugin is installed, the `danely` custom connector you see is the plugin's own — see *Signing in*.)
 
 ```text
 https://dnly-apim-002.azure-api.net/demo/mcp
