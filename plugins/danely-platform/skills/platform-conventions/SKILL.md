@@ -9,30 +9,38 @@ description: >
 
 # Danely platform conventions
 
-You are working against **Danely** through **one MCP connection**, `danely`, at
-`https://dnly-apim-002.azure-api.net/demo/mcp` on the Azure APIM gateway. It carries every
-tool you may use behind one sign-in: the core tools (orientation, search, reading records,
-lineage, and the whole async command protocol) and the tools of every tenant bundle -
-content, decision, files, policy, risk, service-management, workflow and user-admin -
+You are working against **Danely** through **one MCP connection per environment**. The
+plugin wires one, `danely`; a desk that also works on another environment connects it beside
+this one, under a name that says which it is (`danely-dev`, `danely-demo`). Each connection
+carries every tool you may use behind one sign-in: the core tools (orientation, search,
+reading records, lineage, and the whole async command protocol) and the tools of every tenant
+bundle - content, decision, files, policy, risk, service-management, workflow and user-admin -
 trimmed to what you may do (ADR-197 Amendment 4).
 
-**One connection, one person.** Versions 0.5 and earlier connected nine servers,
-`danely-core` plus one per domain bundle, and each signed in on its own - one session
-once held two different people. If any of those `danely-*` servers or claude.ai
-connectors are still configured, remove them: their tools would appear twice, each
-under its own sign-in.
+**One connection per environment, one person.** Versions 0.5 and earlier connected nine
+servers for an environment, `danely-core` plus one per domain bundle, and each signed in on
+its own - one session once held two different people. If those per-bundle `danely-*` servers
+or claude.ai connectors are still configured for an environment you have now connected once,
+remove them: their tools would appear twice, each under its own sign-in. A connection to
+**another environment** is not one of them: keep it.
+
+**Telling connections apart.** The tools are the same in every environment, so the
+connection's name is what says where a call goes. When unsure which one you are using, call
+`start_here`: it names the person and the tenant the connection acts as, and the tenant
+differs between environments. Records never cross: an id read through one environment's
+connection is not found through another's, so carry ids only within the connection that gave
+them.
 
 This is the **tenant** address. The operator perimeter (its own `core`, plus
 `subscription`, `tenant-lifecycle`, `billing-ops`, `support`) is a different route family
-- `/demo/mcp/operator/{slug}`, workforce Entra rather than CIAM - and is deliberately
-**not** shipped here. The bundle routes (`/demo/mcp/{bundle}`) also still exist, for a
+- `.../mcp/operator/{slug}`, workforce Entra rather than CIAM - and is deliberately
+**not** shipped here. The bundle routes (`.../mcp/{bundle}`) also still exist, for a
 developer who wants one domain; you do not need them.
 
-That address reaches Danely's **demo** environment — the Brightstone world, whose web
-app is `https://demo.brightstone.world`. The gateway is the shared non-production one;
-`/demo/` selects demo, and dev keeps the root. It is not production, not Aspire, and
-not dev: demo has its own accounts and records. Danely is the system of record —
-prefer MCP tools over guessing from memory.
+Every environment has its own accounts and records, and none is Aspire. Which one a
+connection reaches is its address's - read it from the connection's settings, or ask
+`start_here` - never from this skill. Danely is the system of record - prefer MCP tools over
+guessing from memory.
 
 Auth is OAuth/CIAM at the connector — if tools 401, reconnect `/mcp` after a
 fresh login; do not invent static bearer headers. For anything that looks like a
