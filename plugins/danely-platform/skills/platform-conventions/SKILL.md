@@ -38,7 +38,7 @@ This is the **tenant** address. The operator perimeter (its own `core`, plus
 developer who wants one domain; you do not need them.
 
 Every environment has its own accounts and records, and none is Aspire. Which one a
-connection reaches is its address's - read it from the connection's settings, or ask
+connection reaches is determined by its address - read it from the connection's settings, or ask
 `start_here` - never from this skill. Danely is the system of record - prefer MCP tools over
 guessing from memory.
 
