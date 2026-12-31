@@ -20,9 +20,9 @@ trimmed to what you may do (ADR-197 Amendment 4).
 **One connection per environment, one person.** Versions 0.5 and earlier connected nine
 servers for an environment, `danely-core` plus one per domain bundle, and each signed in on
 its own - one session once held two different people. If those per-bundle `danely-*` servers
-or claude.ai connectors are still configured for an environment you have now connected once,
-remove them: their tools would appear twice, each under its own sign-in. A connection to
-**another environment** is not one of them: keep it.
+or hand-added claude.ai connectors are still configured for an environment you have now
+connected once, remove those duplicates. Keep the plugin's own `danely` custom connector,
+and keep any connection to **another environment**.
 
 **Telling connections apart.** The tools are the same in every environment, so the
 connection's name is what says where a call goes. When unsure which one you are using, call
