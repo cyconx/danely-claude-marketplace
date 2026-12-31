@@ -32,7 +32,7 @@ That installs:
 
 **Demo is not dev.** It has its own sign-in registration and its own accounts. A dev account does not carry over: you need an account in demo (see *Getting a tester in*).
 
-**Use one route per app, not both.** Claude Code also loads the connectors you added on claude.ai. If you added Danely connectors there by hand and install this plugin as well, every tool can appear twice. Keep one: the plugin, or a hand-added connector.
+**Use one route per environment in each app.** Claude Code also loads the connectors you added on claude.ai. If you added a Danely connector there by hand for the same environment as this plugin, every tool can appear twice. For that environment, keep the plugin or the hand-added connector, not both. Keep connections to other environments, such as `danely-dev`; they are not duplicates.
 
 **In claude.ai, the plugin's connection is listed as a custom connector.** When the plugin is added to claude.ai, its server shows under Connectors as a custom connector named `danely` (`dnly-apim-002.azure-api.net`), beside the plugin itself. That entry *is* the plugin's connection, not a second one: do not remove it. Removing it disconnects the plugin, which then asks you to **Finish setup** — do that, and sign in once, to get it back.
 
