@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.6.2
+
+- **The conventions fit every environment** (Cyconx #5292, found in the 17 Dec smoke
+  test). `platform-conventions` names no environment's gateway: it says the plugin wires
+  one connection, `danely`, that a desk may connect another environment beside it under
+  its own name (`danely-dev`, `danely-demo`), and how to tell them apart - by the name, or
+  by asking `start_here`, which names the person and tenant a connection acts as. Ids
+  never cross environments. It no longer tells you to remove other `danely-*` servers:
+  only 0.5's per-bundle servers for the same environment.
+- `connection-troubleshooting`: "every tool appears twice" keeps a connection to another
+  environment. No change to the address.
+
+## 0.6.1
+
+- **In claude.ai, the plugin's connection is listed as a custom connector** named
+  `danely`. README and `connection-troubleshooting` now say so: that entry is the
+  plugin's own, not a duplicate. Removing it disconnects the plugin, which then asks
+  you to **Finish setup**; doing so and signing in once restores it (found
+  2026-12-12, Cyconx #4944). No change to the address.
+
 ## 0.6.0
 
 - **One connector, one sign-in.** The nine per-bundle servers (`danely-core` plus one
